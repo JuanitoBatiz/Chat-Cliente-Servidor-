@@ -1,13 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package util;
 
 /**
- *
- * @author jesus
+ * Clase que almacena las constantes del sistema
+ * Proyecto: Chat Cliente-Servidor con Sockets
  */
 public class Constantes {
-    
+
+    // Datos de conexión
+    public static final String HOST = "localhost";
+    public static final int PUERTO = 5000;
+
+    // Rutas de guardado
+    public static final String RUTA_CLIENTE = "src/conversaciones/cliente/";
+    public static final String RUTA_SERVIDOR = "conversaciones/servidor/";
+
+    // Título de la aplicación
+    public static final String TITULO_CLIENTE = "Cliente de Chat";
 }
