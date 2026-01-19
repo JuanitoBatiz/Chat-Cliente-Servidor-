@@ -1,5 +1,4 @@
-//Encargado: Curiel García Juan Jesús 
-
+// Encargado: Curiel García Juan Jesús 
 package cliente;
 
 import java.io.*;
@@ -14,7 +13,6 @@ public class ClienteChat {
     private StringBuilder historial;
     private GuardarConversacionCliente guardador;
     private boolean conectado;
-    
     private VentanaCliente ventana; 
 
     public ClienteChat(VentanaCliente ventana) {
@@ -29,7 +27,6 @@ public class ClienteChat {
         entrada = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         salida = new PrintWriter(socket.getOutputStream(), true);
         conectado = true;
-        
         new Thread(this::escucharMensajes).start();
     }
 
@@ -37,10 +34,9 @@ public class ClienteChat {
         if (conectado && mensaje != null && !mensaje.isEmpty()) {
             salida.println(mensaje);
             
-            String hora = FechaHoraUtil.obtenerHoraVisual();
-            ventana.mostrarMensaje(hora + "Cliente: " + mensaje);
-            
-            registrarEnHistorial("Cliente", mensaje);
+            // CAMBIO: NO mostramos el mensaje localmente. 
+            // Esperamos a que el servidor nos lo devuelva (broadcast)
+            // para que todos (incluido yo) veamos lo mismo: "Cliente 01: mensaje"
         }
     }
 
@@ -49,18 +45,21 @@ public class ClienteChat {
             String mensaje;
             while (conectado && (mensaje = entrada.readLine()) != null) {
                 String hora = FechaHoraUtil.obtenerHoraVisual();
-                ventana.mostrarMensaje(hora + "Servidor: " + mensaje);
                 
-                registrarEnHistorial("Servidor", mensaje);
+                // CAMBIO: Quitamos el prefijo "Servidor: ". 
+                // Imprimimos el mensaje tal cual viene, porque ya trae el nombre correcto.
+                ventana.mostrarMensaje(hora + mensaje);
+                
+                registrarEnHistorial(mensaje);
             }
         } catch (IOException e) {
             if(conectado) ventana.mostrarMensaje("Error en la conexión: " + e.getMessage());
         }
     }
 
-    private void registrarEnHistorial(String emisor, String mensaje) {
+    private void registrarEnHistorial(String mensajeCompleto) {
         historial.append(FechaHoraUtil.obtenerFechaHoraLog()).append("\n");
-        historial.append(emisor).append(": ").append(mensaje).append("\n");
+        historial.append(mensajeCompleto).append("\n");
         historial.append("--------------------------------------------------\n");
     }
 

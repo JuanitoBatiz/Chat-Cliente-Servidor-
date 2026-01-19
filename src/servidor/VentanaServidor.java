@@ -1,6 +1,4 @@
 // Encargada: Villalobos Díaz Emely Yoselyn
-
-
 package servidor;
 
 import javax.swing.*;
@@ -75,7 +73,8 @@ public class VentanaServidor extends JFrame {
     private void enviarMensaje() {
         String mensaje = campoMensaje.getText();
         if (!mensaje.isEmpty()) {
-            servidor.enviarMensaje(mensaje);
+            // CAMBIO AQUÍ: Llamamos al método Admin
+            servidor.enviarMensajeAdmin(mensaje); 
             campoMensaje.setText("");
             campoMensaje.requestFocus();
         }
