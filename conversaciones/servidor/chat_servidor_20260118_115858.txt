@@ -1,0 +1,5 @@
+[18/01/2026 - 11:58]
+=== Sesión iniciada ===
+Cliente: Hola como estas
+Servidor: Servidor recibió: Hola como estas
+=== Sesión finalizada ===
